@@ -1,0 +1,21 @@
+# Decompiled APK workspace
+snake_smali/
+
+# Intermediate patched builds
+*_unsigned.apk
+Snake_patched.apk
+Snake_patched_storage.apk
+Snake_patched_noload.apk
+
+# APK signer side files
+*.idsig
+
+# Backups
+*.bak
+notes/*.bak
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

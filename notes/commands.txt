@@ -1,0 +1,31 @@
+adb devices
+
+adb install Snake.apk
+
+apktool d Snake.apk -o snake_smali
+
+Select-String -Path .\snake_smali\**\*.smali -Pattern "root","su","emulator","frida","test-keys","Build.TAGS","isEmulator","Superuser" -CaseSensitive:$false
+
+apktool b snake_smali -o Snake_patched_unsigned.apk
+
+java -jar uber-apk-signer.jar -a Snake_patched_unsigned.apk
+
+adb uninstall com.pwnsec.snake
+
+adb install Snake_patched.apk
+
+Set-Content -Path .\payload\Skull_Face.yml -Value '!!com.pwnsec.snake.BigBoss ["Snaaaaaaaaaaaaaake"]'
+
+adb shell mkdir -p /sdcard/Snake
+
+adb push .\payload\Skull_Face.yml /sdcard/Snake/Skull_Face.yml
+
+adb shell ls -l /sdcard/Snake
+
+adb shell cat /sdcard/Snake/Skull_Face.yml
+
+adb logcat -c
+
+adb shell am start -n com.pwnsec.snake/.MainActivity -e SNAKE BigBoss
+
+adb logcat | findstr /i "PWNSEC snake BigBoss"
